@@ -399,7 +399,7 @@ jobs:
 
       - name: Generate SBOM (syft)
         if: env.CI_ATTEST == 'true'
-        uses: anchore/sbom-action@66cbf4bc1f1c0d2edc94016e65bc221b6bb0ad6c # v0.24.3
+        uses: anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
         with:
           image: ${{ steps.meta.outputs.publish == 'true' && format('{0}@{1}', steps.meta.outputs.image, steps.push.outputs.digest) || steps.meta.outputs.scan-tag }}
           # Credentials make sbom-action pull from the registry; leave them out for the local scan image.
